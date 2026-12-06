@@ -32,5 +32,5 @@ must be local and quick; `release:` runs before a pull request and may be slow;
 
 ```fleet-gates
 gate: npx --yes html-validate@9 index.html
-gate: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+gate: jq -se 'length == 1 and (.[0] | type) == "object"' vercel.json
 ```
